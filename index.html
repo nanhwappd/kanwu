@@ -31,7 +31,7 @@ html,body{background:#f3efe6}   /* html 也要上色：内容比 body 高时下�
 /* 背景轮播要求 body 让开底色，米白交给 html —— 理由见 bgcycle.css */
 body{background:transparent}
 </style>
-<header><h1>南华独中 · 校刊数码馆</h1><div class="sub">1962 – 2024 · 历年校刊典藏</div></header>
+<header><h1>南华独中 · 校刊数码馆</h1><div class="sub" id="range">历年校刊典藏</div></header>
 <div class="stage">
   <div class="cap">每一本按真实开本比例陈列 · 点书本可翻阅全刊</div>
   <div id="shelves"></div>
@@ -42,9 +42,12 @@ function mountLaunch(){}</script><script>
 // 三行数据全部可查：35 本来自 items2.json；页数只报实测那批（25 本合计 4190），
 // 另 10 本 pages_est:true 是估算，故写「逾 4,000」不写合计 5540
 // 「期」只算年度校刊，纪念特刊不是一期，故排除 special
+// 年份跨度现算，别写死 —— 08-28 补 2025《季逅》后「1962–2024／62 年」当场就错了
+const YA=ITEMS.map(i=>+i.year), Y0=Math.min(...YA), Y1=Math.max(...YA);
+range.textContent = Y0+' – '+Y1+' · 历年校刊典藏';
 mountLaunch({seconds:10, facts:[
   '典藏校刊 '+ITEMS.filter(i=>!i.special).length+' 期',
-  '1962 — 2024 · 横跨 62 年',
+  Y0+' — '+Y1+' · 横跨 '+(Y1-Y0)+' 年',
   '逾 4,000 页 已数码化'
 ]});
 // 已上 AnyFlip 的书直接开内嵌阅读器；只覆盖本页的 openItem，
